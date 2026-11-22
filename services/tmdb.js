@@ -1,4 +1,4 @@
-const fetch = (...args)=>import('node-fetch').then(({default:f})=>f(...args));
+﻿const fetch = (...args)=>import('node-fetch').then(({default:f})=>f(...args));
 const API_KEY = process.env.TMDB_API_KEY;
 
 async function getPopularMovies() {
@@ -9,6 +9,12 @@ async function getPopularMovies() {
 
 async function searchMovies(query) {
   const url = `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(query)}`;
+  const res = await fetch(url);
+  return res.json();
+}
+
+async function searchMulti(query) {
+  const url = `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(query)}`;
   const res = await fetch(url);
   return res.json();
 }
@@ -43,4 +49,16 @@ async function getTVDetails(id) {
   return res.json();
 }
 
-module.exports = { getPopularMovies, searchMovies, getMovieDetails, getMovieRecommendations, getMoviesByGenre, getPopularTV, getTVDetails };
+async function getTVSeason(id, seasonNumber) {
+  const url = `https://api.themoviedb.org/3/tv/${id}/season/${seasonNumber}?api_key=${API_KEY}&language=pt-BR`;
+  const res = await fetch(url);
+  return res.json();
+}
+
+async function getTVSeasons(id) {
+  const url = `https://api.themoviedb.org/3/tv/${id}?api_key=${API_KEY}&language=pt-BR`;
+  const res = await fetch(url);
+  return res.json();
+}
+
+module.exports = { getPopularMovies, searchMovies, searchMulti, getMovieDetails, getMovieRecommendations, getMoviesByGenre, getPopularTV, getTVDetails, getTVSeason, getTVSeasons };

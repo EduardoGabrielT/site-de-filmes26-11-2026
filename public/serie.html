@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="player-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FILMEBOM - Séries</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<header class="header">
+<div class="header-content">
+<h1 class="logo">FILMEBOM</h1>
+<form class="search-form" id="searchForm">
+<input type="search" id="search" placeholder="Buscar filmes e séries..." autocomplete="off">
+<button type="submit" aria-label="Buscar">🔍</button>
+</form>
+</div>
+</header>
+
+<main class="player-main">
+<div class="player-wrapper">
+<div class="player-container" id="playerContainer">
+<div class="player-loading" id="playerLoading">
+<div class="spinner"></div>
+<span>Carregando player...</span>
+</div>
+<div class="player-error hidden" id="playerError">
+<h3>Episódio não disponível</h3>
+<p id="errorMessage">Não foi possível carregar o conteúdo solicitado.</p>
+<button class="btn-retry" id="btnRetry">Tentar novamente</button>
+</div>
+</div>
+</div>
+
+<div class="series-info-grid">
+<div class="poster-section">
+<img id="posterImg" class="poster-img hidden" alt="">
+<div id="posterPlaceholder" class="poster-placeholder">Sem imagem</div>
+</div>
+
+<div class="info-section">
+<h1 id="seriesTitle">Carregando...</h1>
+
+<div class="meta-tags" id="metaTags"></div>
+
+<div class="genres" id="genres"></div>
+
+<div class="overview">
+<h3 class="overview-title">Sinopse</h3>
+<p id="overviewText">Carregando sinopse...</p>
+</div>
+</div>
+</div>
+
+<div class="seasons-container">
+<h2 class="section-title">Temporadas</h2>
+<div class="season-tabs" id="seasonTabs"></div>
+</div>
+
+<div class="episodes-container">
+<h3 id="currentSeasonTitle">Episódios</h3>
+<div class="episodes-list" id="episodesList"></div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="footer-content">
+<p class="disclaimer">FILMEBOM não hospeda nenhum conteúdo de vídeo. Todos os filmes e séries são incorporados de fontes externas de terceiros.</p>
+<p class="dmca">Conteúdo removido mediante solicitação DMCA válida. Este site é apenas para fins de catálogo e entretenimento.</p>
+<p class="copyright">© 2024 FILMEBOM. Todos os direitos reservados.</p>
+</div>
+</footer>
+
+<script src="/js/serie.js"></script>
+</body>
+</html>

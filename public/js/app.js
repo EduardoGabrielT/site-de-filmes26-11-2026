@@ -1,24 +1,24 @@
-// ========================================
-// FILMEBOM - AplicaÁ„o Principal
+Ôªø// ========================================
+// FILMEBOM - Aplica√ß√£o Principal
 // ========================================
 
 const API_BASE = '/api';
 
-// Estado da aplicaÁ„o
+// Estado da aplica√ß√£o
 const state = {
   heroMovie: null
 };
 
-// Utilit·rios
+// Utilit√°rios
 function formatDuration(minutes) {
-  if (!minutes) return 'DuraÁ„o n„o disponÌvel';
+  if (!minutes) return 'Dura√ß√£o n√£o dispon√≠vel';
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return h ? `${h}h ${m}min` : `${m}min`;
 }
 
 function formatDate(dateStr) {
-  if (!dateStr) return 'Data n„o disponÌvel';
+  if (!dateStr) return 'Data n√£o dispon√≠vel';
   const date = new Date(dateStr);
   return date.toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' });
 }
@@ -28,7 +28,7 @@ function getYear(dateStr) {
   return new Date(dateStr).getFullYear();
 }
 
-// RenderizaÁ„o de cards
+// Renderiza√ß√£o de cards
 function createMovieCard(movie, type = 'movie') {
   const title = type === 'tv' ? movie.name : movie.title;
   const id = movie.id;
@@ -44,8 +44,13 @@ function createMovieCard(movie, type = 'movie') {
   
   const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
   
+  // Link para p√°gina correta baseada no tipo
+  const link = type === 'tv' 
+    ? `/serie.html?id=${id}`
+    : `/filme.html?id=${id}&embedId=tt${id}&type=movie`;
+  
   return `
-    <article class="card" onclick="location.href='/filme.html?id=${id}&type=${type}'">
+    <article class="card" onclick="location.href='${link}'">
       <div class="card-img-wrapper">
         <img src="${poster}" alt="${title}" loading="lazy">
       </div>
@@ -53,7 +58,7 @@ function createMovieCard(movie, type = 'movie') {
         <h3 class="card-title">${title}</h3>
         <div class="card-meta">
           ${year ? `<span>${year}</span>` : ''}
-          <span>? ${rating}</span>
+          <span>‚≠ê ${rating}</span>
         </div>
       </div>
     </article>
@@ -67,8 +72,12 @@ function createRecCard(movie, type = 'movie') {
     ? `https://image.tmdb.org/t/p/w300${movie.poster_path}` 
     : 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMWEyYTJhIi8+PC9zdmc+';
   
+  const link = type === 'tv'
+    ? `/serie.html?id=${id}`
+    : `/filme.html?id=${id}&embedId=tt${id}&type=movie`;
+  
   return `
-    <article class="rec-card" onclick="location.href='/filme.html?id=${id}&type=${type}'">
+    <article class="rec-card" onclick="location.href='${link}'">
       <img src="${poster}" alt="${title}" loading="lazy">
       <div class="rec-title">${title}</div>
     </article>
@@ -93,14 +102,14 @@ function renderRecCarousel(containerId, items, type = 'movie') {
   if (!container) return;
   
   if (!items || items.length === 0) {
-    container.innerHTML = '<p class="loading">Nenhuma recomendaÁ„o</p>';
+    container.innerHTML = '<p class="loading">Nenhuma recomenda√ß√£o</p>';
     return;
   }
   
   container.innerHTML = items.map(item => createRecCard(item, type)).join('');
 }
 
-// NavegaÁ„o do carrossel
+// Navega√ß√£o do carrossel
 function setupCarouselNavigation() {
   document.querySelectorAll('.carousel-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -136,7 +145,7 @@ function renderHero(movie) {
   const playBtn = document.getElementById('heroPlay');
   
   if (titleEl) titleEl.textContent = movie.title || movie.name || 'Filme em Destaque';
-  if (overviewEl) overviewEl.textContent = movie.overview || 'Sinopse n„o disponÌvel';
+  if (overviewEl) overviewEl.textContent = movie.overview || 'Sinopse n√£o dispon√≠vel';
   
   if (playBtn) {
     const id = movie.id;
@@ -155,7 +164,7 @@ function renderHero(movie) {
   }
 }
 
-// Carregar cat·logos
+// Carregar cat√°logos
 async function loadCatalogs() {
   try {
     // Populares
@@ -163,12 +172,12 @@ async function loadCatalogs() {
     const popularData = await popularRes.json();
     renderCarousel('popular', popularData.results?.slice(0, 20) || []);
     
-    // AÁ„o (genre 28)
+    // A√ß√£o (genre 28)
     const actionRes = await fetch(`${API_BASE}/genre/28`);
     const actionData = await actionRes.json();
     renderCarousel('action', actionData.results?.slice(0, 20) || []);
     
-    // ComÈdia (genre 35)
+    // Com√©dia (genre 35)
     const comedyRes = await fetch(`${API_BASE}/genre/35`);
     const comedyData = await comedyRes.json();
     renderCarousel('comedy', comedyData.results?.slice(0, 20) || []);
@@ -183,13 +192,13 @@ async function loadCatalogs() {
     const horrorData = await horrorRes.json();
     renderCarousel('horror', horrorData.results?.slice(0, 20) || []);
     
-    // SÈries Populares
+    // S√©ries Populares
     const tvRes = await fetch(`${API_BASE}/tv/popular`);
     const tvData = await tvRes.json();
     renderCarousel('tv', tvData.results?.slice(0, 20) || [], 'tv');
     
   } catch (e) {
-    console.error('Erro ao carregar cat·logos:', e);
+    console.error('Erro ao carregar cat√°logos:', e);
   }
 }
 
@@ -221,11 +230,15 @@ function setupSearch() {
 
 async function performSearch(query) {
   try {
-    const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
+    // Usar busca multi para filmes e s√©ries
+    const res = await fetch(`${API_BASE}/search/multi?q=${encodeURIComponent(query)}`);
     const data = await res.json();
-    renderCarousel('popular', data.results?.slice(0, 20) || []);
     
-    // Atualizar tÌtulo da seÁ„o
+    // Filtrar apenas filmes e s√©ries
+    const filtered = (data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
+    renderCarousel('popular', filtered.slice(0, 20));
+    
+    // Atualizar t√≠tulo da se√ß√£o
     const sectionTitle = document.querySelector('#popular').closest('.catalog').querySelector('.section-title');
     if (sectionTitle) {
       sectionTitle.textContent = `Resultados para "${query}"`;
@@ -235,7 +248,7 @@ async function performSearch(query) {
   }
 }
 
-// InicializaÁ„o
+// Inicializa√ß√£o
 document.addEventListener('DOMContentLoaded', () => {
   loadHero();
   loadCatalogs();

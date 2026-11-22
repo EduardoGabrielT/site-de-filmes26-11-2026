@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Test JS</title></head>
+<body>
+<h1>Test JS</h1>
+<div id="test">JS nao executou</div>
+<script>
+  document.getElementById("test").textContent = "JS executou!";
+  console.log("Inline JS worked");
+  fetch("/api/tv/1399").then(r=>r.json()).then(d=>{
+    document.getElementById("test").textContent = "Serie: " + d.name;
+    console.log("API worked", d.name);
+  }).catch(e=>{
+    document.getElementById("test").textContent = "Erro: " + e.message;
+    console.error("API error", e);
+  });
+</script>
+</body>
+</html>
