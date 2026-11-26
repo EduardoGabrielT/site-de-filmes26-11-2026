@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FILMEBOM - Explorar</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/browse.css">
+<link rel="stylesheet" href="/css/carousel.css">
+</head>
+<body>
+<header class="header">
+<div class="header-content">
+<a href="/" class="logo">FILMEBOM</a>
+<nav class="nav-primary" id="navPrimary">
+<ul class="nav-list">
+<li class="nav-item has-dropdown">
+<a href="/filmes.html" class="nav-link">Filmes</a>
+<div class="dropdown-menu">
+<a href="/filmes.html?tipo=lancamentos" class="dropdown-item">Lançamentos</a>
+<a href="/filmes.html?tipo=recentes" class="dropdown-item">Recentes</a>
+<a href="/filmes.html?tipo=populares" class="dropdown-item">Populares</a>
+<a href="/generos?tipo=filmes" class="dropdown-item">Por Gênero</a>
+<a href="/anos?tipo=filmes" class="dropdown-item">Por Ano</a>
+<a href="/browse?tipo=filmes&modo=letra" class="dropdown-item">A–Z</a>
+</div>
+</li>
+<li class="nav-item has-dropdown">
+<a href="/series.html" class="nav-link">Séries</a>
+<div class="dropdown-menu">
+<a href="/series.html?tipo=novos" class="dropdown-item">Novos Episódios</a>
+<a href="/series.html?tipo=recentes" class="dropdown-item">Recentes</a>
+<a href="/series.html?tipo=populares" class="dropdown-item">Populares</a>
+<a href="/generos?tipo=series" class="dropdown-item">Por Gênero</a>
+<a href="/anos?tipo=series" class="dropdown-item">Por Ano</a>
+<a href="/browse?tipo=series&modo=letra" class="dropdown-item">A–Z</a>
+</div>
+</li>
+<li class="nav-item">
+<a href="/generos" class="nav-link">Gêneros</a>
+</li>
+<li class="nav-item">
+<a href="/anos" class="nav-link">Anos</a>
+</li>
+</ul>
+</nav>
+<form class="search-form" id="searchForm">
+<input type="search" id="search" placeholder="Buscar filmes e séries..." autocomplete="off">
+<button type="submit" aria-label="Buscar">🔍</button>
+</form>
+</div>
+</header>
+
+<!-- A-Z Bar (sticky, below header) -->
+<div class="az-bar-container" id="azBarContainer">
+<div class="az-bar" id="azBar">
+<button class="az-btn active" data-letter="all">TODOS</button>
+<button class="az-btn" data-letter="#">#</button>
+<button class="az-btn" data-letter="a">A</button>
+<button class="az-btn" data-letter="b">B</button>
+<button class="az-btn" data-letter="c">C</button>
+<button class="az-btn" data-letter="d">D</button>
+<button class="az-btn" data-letter="e">E</button>
+<button class="az-btn" data-letter="f">F</button>
+<button class="az-btn" data-letter="g">G</button>
+<button class="az-btn" data-letter="h">H</button>
+<button class="az-btn" data-letter="i">I</button>
+<button class="az-btn" data-letter="j">J</button>
+<button class="az-btn" data-letter="k">K</button>
+<button class="az-btn" data-letter="l">L</button>
+<button class="az-btn" data-letter="m">M</button>
+<button class="az-btn" data-letter="n">N</button>
+<button class="az-btn" data-letter="o">O</button>
+<button class="az-btn" data-letter="p">P</button>
+<button class="az-btn" data-letter="q">Q</button>
+<button class="az-btn" data-letter="r">R</button>
+<button class="az-btn" data-letter="s">S</button>
+<button class="az-btn" data-letter="t">T</button>
+<button class="az-btn" data-letter="u">U</button>
+<button class="az-btn" data-letter="v">V</button>
+<button class="az-btn" data-letter="w">W</button>
+<button class="az-btn" data-letter="x">X</button>
+<button class="az-btn" data-letter="y">Y</button>
+<button class="az-btn" data-letter="z">Z</button>
+</div>
+</div>
+
+<main class="main">
+<!-- Active Filters Chips -->
+<div class="active-filters" id="activeFilters"></div>
+
+<!-- Page Title -->
+<header class="page-header">
+<h1 class="page-title" id="pageTitle">Explorar</h1>
+<p class="page-subtitle" id="pageSubtitle"></p>
+</header>
+
+<!-- Genre Index Grid (when no filters applied) -->
+<section class="genre-index" id="genreIndex" style="display:none;">
+<h2 class="section-title">Gêneros</h2>
+<div class="genre-grid" id="genreGrid"></div>
+</section>
+
+<!-- Year Index Grid -->
+<section class="year-index" id="yearIndex" style="display:none;">
+<h2 class="section-title">Anos</h2>
+<div class="year-grid" id="yearGrid"></div>
+</section>
+
+<!-- Results Catalog -->
+<section class="catalog" id="resultsSection" style="display:none;">
+<h2 class="section-title" id="resultsTitle">Resultados</h2>
+<div class="carousel-container">
+<div class="carousel" id="resultsCarousel"></div>
+<button class="carousel-btn prev" data-target="resultsCarousel" aria-label="Anterior">‹</button>
+<button class="carousel-btn next" data-target="resultsCarousel" aria-label="Próximo">›</button>
+</div>
+<div class="pagination" id="pagination"></div>
+</section>
+
+<!-- Loading/Error States -->
+<div class="loading hidden" id="loadingState">
+<div class="spinner"></div>
+<span>Carregando...</span>
+</div>
+<div class="error-message hidden" id="errorState"></div>
+</main>
+
+<footer class="footer">
+<div class="footer-content">
+<p class="disclaimer">FILMEBOM não hospeda nenhum conteúdo de vídeo. Todos os filmes e séries são incorporados de fontes externas de terceiros.</p>
+<p class="dmca">Conteúdo removido mediante solicitação DMCA válida. Este site é apenas para fins de catálogo e entretenimento.</p>
+<p class="copyright">© 2024 FILMEBOM. Todos os direitos reservados.</p>
+</div>
+</footer>
+
+<script src="/js/browse.js"></script>
+</body>
+</html>

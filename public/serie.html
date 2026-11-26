@@ -1,16 +1,48 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="player-page">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FILMEBOM - Séries</title>
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/responsive.css">
+<link rel="stylesheet" href="/css/carousel.css">
 </head>
 <body>
 <header class="header">
 <div class="header-content">
-<h1 class="logo">FILMEBOM</h1>
+<a href="/" class="logo">FILMEBOM</a>
+<nav class="nav-primary" id="navPrimary">
+<ul class="nav-list">
+<li class="nav-item has-dropdown">
+<a href="/browse.html?type=movie" class="nav-link">Filmes</a>
+<div class="dropdown-menu">
+<a href="/browse.html?type=movie&sort=upcoming" class="dropdown-item">Lançamentos</a>
+<a href="/browse.html?type=movie&sort=recent" class="dropdown-item">Recentes</a>
+<a href="/browse.html?type=movie" class="dropdown-item">Populares</a>
+<a href="/browse.html?type=movie&modo=genero" class="dropdown-item">Por Gênero</a>
+<a href="/browse.html?type=movie&modo=ano" class="dropdown-item">Por Ano</a>
+<a href="/browse.html?type=movie&modo=letra" class="dropdown-item">A–Z</a>
+</div>
+</li>
+<li class="nav-item has-dropdown">
+<a href="/browse.html?type=series" class="nav-link">Séries</a>
+<div class="dropdown-menu">
+<a href="/browse.html?type=series&sort=on_air" class="dropdown-item">Novos Episódios</a>
+<a href="/browse.html?type=series&sort=recent" class="dropdown-item">Recentes</a>
+<a href="/browse.html?type=series" class="dropdown-item">Populares</a>
+<a href="/browse.html?type=series&modo=genero" class="dropdown-item">Por Gênero</a>
+<a href="/browse.html?type=series&modo=ano" class="dropdown-item">Por Ano</a>
+<a href="/browse.html?type=series&modo=letra" class="dropdown-item">A–Z</a>
+</div>
+</li>
+<li class="nav-item">
+<a href="/browse.html?modo=genero" class="nav-link">Gêneros</a>
+</li>
+<li class="nav-item">
+<a href="/browse.html?modo=ano" class="nav-link">Anos</a>
+</li>
+</ul>
+</nav>
 <form class="search-form" id="searchForm">
 <input type="search" id="search" placeholder="Buscar filmes e séries..." autocomplete="off">
 <button type="submit" aria-label="Buscar">🔍</button>
@@ -20,6 +52,15 @@
 
 <main class="player-main">
 <div class="player-wrapper">
+<div class="player-header-bar">
+<h2 id="playerTitleBar" class="player-title-bar">Carregando...</h2>
+<div class="player-controls-bar">
+<button id="fullscreenBtn" class="btn-fullscreen" title="Expandir" aria-label="Expandir para tela cheia">⛶</button>
+</div>
+</div>
+
+<div class="player-content-grid">
+<div class="player-sidebar">
 <div class="player-container" id="playerContainer">
 <div class="player-loading" id="playerLoading">
 <div class="spinner"></div>
@@ -33,6 +74,7 @@
 </div>
 </div>
 
+<div class="player-details">
 <div class="series-info-grid">
 <div class="poster-section">
 <img id="posterImg" class="poster-img hidden" alt="">
@@ -48,7 +90,7 @@
 
 <div class="overview">
 <h3 class="overview-title">Sinopse</h3>
-<p id="overviewText">Carregando sinopse...</p>
+<div id="overviewText">Carregando sinopse...</div>
 </div>
 </div>
 </div>
@@ -61,6 +103,9 @@
 <div class="episodes-container">
 <h3 id="currentSeasonTitle">Episódios</h3>
 <div class="episodes-list" id="episodesList"></div>
+</div>
+</div>
+</div>
 </div>
 </main>
 

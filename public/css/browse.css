@@ -1,0 +1,398 @@
+/* ========================================
+   FILMEBOM - Browse Page Styles (Premium)
+   ======================================== */
+
+/* Navigation Dropdowns - inherit from style.css */
+
+/* A-Z Bar */
+.az-bar-container {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) var(--space-6);
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.az-bar {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.az-btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 44px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.az-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.az-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+@media (max-width: 768px) {
+  .az-btn {
+    min-width: 40px;
+    height: 40px;
+    font-size: 0.8rem;
+  }
+  
+  .az-bar-container {
+    top: auto;
+    padding: var(--space-2) var(--space-4);
+  }
+}
+
+/* Active Filters Chips */
+.active-filters {
+  max-width: 1400px;
+  margin: var(--space-4) auto;
+  padding: 0 var(--space-6);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  animation: fadeInUp var(--transition) ease;
+}
+
+.filter-chip span {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.filter-chip button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.filter-chip button:hover {
+  color: var(--accent);
+  background: var(--bg-hover);
+}
+
+/* Page Header */
+.page-header {
+  max-width: 1400px;
+  margin: 0 auto var(--space-6);
+  padding: 0 var(--space-6);
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Genre Grid */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+  max-width: 1400px;
+  margin: 0 auto var(--space-8);
+  padding: 0 var(--space-6);
+}
+
+.genre-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  text-decoration: none;
+  text-align: center;
+  color: var(--text-primary);
+  transition: all var(--transition);
+}
+
+.genre-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.genre-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Year Grid */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--space-3);
+  max-width: 1400px;
+  margin: 0 auto var(--space-8);
+  padding: 0 var(--space-6);
+}
+
+.year-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-decoration: none;
+  text-align: center;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  transition: all var(--transition);
+}
+
+.year-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 44px;
+}
+
+.page-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.page-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.page-ellipsis {
+  color: var(--text-muted);
+  padding: 0 var(--space-2);
+}
+
+/* Results Section */
+#resultsSection {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-6) var(--space-10);
+}
+
+#resultsSection .carousel-container {
+  position: relative;
+}
+
+/* Loading/Error */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text-muted);
+  gap: var(--space-4);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  text-align: center;
+  padding: var(--space-8);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Search Suggestions Dropdown (Browse) */
+.search-suggestions-dropdown {
+  position: fixed;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  max-height: 500px;
+  overflow-y: auto;
+  animation: dropdownIn var(--transition-fast) ease;
+}
+
+.search-suggestions-dropdown .search-loading,
+.search-suggestions-dropdown .search-empty,
+.search-suggestions-dropdown .search-error {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.search-suggestions-dropdown .search-result-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-suggestions-dropdown .search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-suggestions-dropdown .search-result-item:hover {
+  background: var(--bg-hover);
+}
+
+.search-suggestions-dropdown .search-result-item img {
+  width: 56px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.search-suggestions-dropdown .search-result-placeholder {
+  width: 56px;
+  height: 84px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.search-suggestions-dropdown .search-result-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.search-suggestions-dropdown .search-result-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-suggestions-dropdown .search-result-title mark {
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.search-suggestions-dropdown .search-result-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Responsive overrides for browse */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 0 var(--space-4);
+  }
+  
+  .genre-grid,
+  .year-grid {
+    padding: 0 var(--space-4) var(--space-6);
+  }
+  
+  #resultsSection {
+    padding: 0 var(--space-4) var(--space-8);
+  }
+  
+  .filter-chip {
+    font-size: 0.8rem;
+    padding: var(--space-1) var(--space-2);
+  }
+}

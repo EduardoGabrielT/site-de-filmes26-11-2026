@@ -5,14 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FILMEBOM</title>
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/carousel.css">
 </head>
 <body>
 <header class="header">
 <div class="header-content">
-<h1 class="logo">FILMEBOM</h1>
+<a href="/" class="logo">FILMEBOM</a>
+<nav class="nav-primary" id="navPrimary">
+<ul class="nav-list">
+<li class="nav-item has-dropdown">
+<a href="/filmes.html" class="nav-link">Filmes</a>
+<div class="dropdown-menu">
+<a href="/filmes.html?tipo=lancamentos" class="dropdown-item">Lan√ßamentos</a>
+<a href="/filmes.html?tipo=recentes" class="dropdown-item">Recentes</a>
+<a href="/filmes.html?tipo=populares" class="dropdown-item">Populares</a>
+<a href="/generos?tipo=filmes" class="dropdown-item">Por G√™nero</a>
+<a href="/anos?tipo=filmes" class="dropdown-item">Por Ano</a>
+<a href="/browse?tipo=filmes&modo=letra" class="dropdown-item">A‚ÄìZ</a>
+</div>
+</li>
+<li class="nav-item has-dropdown">
+<a href="/series.html" class="nav-link">S√©ries</a>
+<div class="dropdown-menu">
+<a href="/series.html?tipo=novos" class="dropdown-item">Novos Epis√≥dios</a>
+<a href="/series.html?tipo=recentes" class="dropdown-item">Recentes</a>
+<a href="/series.html?tipo=populares" class="dropdown-item">Populares</a>
+<a href="/generos?tipo=series" class="dropdown-item">Por G√™nero</a>
+<a href="/anos?tipo=series" class="dropdown-item">Por Ano</a>
+<a href="/browse?tipo=series&modo=letra" class="dropdown-item">A‚ÄìZ</a>
+</div>
+</li>
+<li class="nav-item">
+<a href="/generos" class="nav-link">G√™neros</a>
+</li>
+<li class="nav-item">
+<a href="/anos" class="nav-link">Anos</a>
+</li>
+</ul>
+</nav>
 <form class="search-form" id="searchForm">
-<input type="search" id="search" placeholder="Buscar filmes e sÈries..." autocomplete="off">
-<button type="submit" aria-label="Buscar">??</button>
+<input type="search" id="search" placeholder="Buscar filmes e s√©ries..." autocomplete="off">
+<button type="submit" aria-label="Buscar">üîç</button>
 </form>
 </div>
 </header>
@@ -22,7 +55,7 @@
 <div class="hero-content">
 <h2 id="heroTitle">Carregando destaque...</h2>
 <p id="heroOverview"></p>
-<a href="#" class="btn-play" id="heroPlay">? Assistir</a>
+<a href="#" class="btn-play" id="heroPlay">‚ñ∂ Assistir</a>
 </div>
 </section>
 
@@ -30,35 +63,35 @@
 <h2 class="section-title">Populares</h2>
 <div class="carousel-container">
 <div class="carousel" id="popular"></div>
-<button class="carousel-btn prev" data-target="popular" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="popular" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="popular" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="popular" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 
 <section class="catalog">
-<h2 class="section-title">AÁ„o</h2>
+<h2 class="section-title">A√ß√£o</h2>
 <div class="carousel-container">
 <div class="carousel" id="action"></div>
-<button class="carousel-btn prev" data-target="action" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="action" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="action" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="action" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 
 <section class="catalog">
-<h2 class="section-title">ComÈdia</h2>
+<h2 class="section-title">Com√©dia</h2>
 <div class="carousel-container">
 <div class="carousel" id="comedy"></div>
-<button class="carousel-btn prev" data-target="comedy" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="comedy" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="comedy" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="comedy" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 
 <section class="catalog">
-<h2 class="section-title">SÈries Populares</h2>
+<h2 class="section-title">S√©ries Populares</h2>
 <div class="carousel-container">
 <div class="carousel" id="tv"></div>
-<button class="carousel-btn prev" data-target="tv" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="tv" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="tv" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="tv" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 
@@ -66,8 +99,8 @@
 <h2 class="section-title">Drama</h2>
 <div class="carousel-container">
 <div class="carousel" id="drama"></div>
-<button class="carousel-btn prev" data-target="drama" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="drama" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="drama" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="drama" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 
@@ -75,17 +108,17 @@
 <h2 class="section-title">Terror</h2>
 <div class="carousel-container">
 <div class="carousel" id="horror"></div>
-<button class="carousel-btn prev" data-target="horror" aria-label="Anterior">ã</button>
-<button class="carousel-btn next" data-target="horror" aria-label="PrÛximo">õ</button>
+<button class="carousel-btn prev" data-target="horror" aria-label="Anterior">‚Äπ</button>
+<button class="carousel-btn next" data-target="horror" aria-label="Pr√≥ximo">‚Ä∫</button>
 </div>
 </section>
 </main>
 
 <footer class="footer">
 <div class="footer-content">
-<p class="disclaimer">FILMEBOM n„o hospeda nenhum conte˙do de vÌdeo. Todos os filmes e sÈries s„o incorporados de fontes externas de terceiros.</p>
-<p class="dmca">Conte˙do removido mediante solicitaÁ„o DMCA v·lida. Este site È apenas para fins de cat·logo e entretenimento.</p>
-<p class="copyright">© 2024 FILMEBOM. Todos os direitos reservados.</p>
+<p class="disclaimer">FILMEBOM n√£o hospeda nenhum conte√∫do de v√≠deo. Todos os filmes e s√©ries s√£o incorporados de fontes externas de terceiros.</p>
+<p class="dmca">Conte√∫do removido mediante solicita√ß√£o DMCA v√°lida. Este site √© apenas para fins de cat√°logo e entretenimento.</p>
+<p class="copyright">¬© 2024 FILMEBOM. Todos os direitos reservados.</p>
 </div>
 </footer>
 
